@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debate Room | The Debate Arena</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-comments"></i>
+                The Debate Arena
+            </a>
+        </div>
+        <div class="nav-actions">
+            <button id="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div id="user-info">
+                <!-- User name or Login/Signup buttons -->
+            </div>
+        </div>
+    </header>
+
+    <div class="chat-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">Rooms</div>
+            <div class="room-list-sidebar" id="sidebar-room-list">
+                <!-- Other rooms will be loaded here -->
+            </div>
+        </aside>
+
+        <main class="main-chat">
+            <div class="chat-header">
+                <div id="active-room-info">
+                    <h2 id="current-room-name">Loading...</h2>
+                    <p id="current-room-topic" style="font-size: 0.875rem; opacity: 0.7;"></p>
+                </div>
+                <div class="chat-actions">
+                    <button id="summarize-btn" class="btn" style="width: auto; padding: 0.5rem 1rem; font-size: 0.8rem; background-color: var(--accent-color);">
+                        <i class="fas fa-robot"></i> Summarize
+                    </button>
+                </div>
+            </div>
+
+            <div class="messages-container" id="messages-container">
+                <!-- Messages will appear here -->
+            </div>
+
+            <div class="chat-input-area">
+                <form id="chat-form">
+                    <div class="input-wrapper">
+                        <input type="text" id="chat-input" placeholder="Type your argument..." autocomplete="off">
+                        <button type="submit" class="btn" style="width: auto; padding: 0.5rem 1.5rem;">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <aside class="insights-panel">
+            <div class="sidebar-header">Insights Panel</div>
+            
+            <div class="insight-card">
+                <h4>Room Stats</h4>
+                <div class="stat-item">
+                    <span>Active Users:</span>
+                    <span id="stat-users">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Total Messages:</span>
+                    <span id="stat-messages">0</span>
+                </div>
+            </div>
+
+            <div class="insight-card">
+                <h4>Sentiment Tone</h4>
+                <div class="sentiment-bar" id="sentiment-bar">
+                    <div class="sentiment-pos" style="width: 33%"></div>
+                    <div class="sentiment-neu" style="width: 34%"></div>
+                    <div class="sentiment-neg" style="width: 33%"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.7rem; margin-top: 0.5rem;">
+                    <span>Positive</span>
+                    <span>Neutral</span>
+                    <span>Negative</span>
+                </div>
+            </div>
+
+            <div class="insight-card" id="ai-summary-card" style="display: none;">
+                <h4>AI Summary</h4>
+                <p id="ai-summary-text" style="font-size: 0.875rem; line-height: 1.4; opacity: 0.9;"></p>
+            </div>
+        </aside>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="js/chat.js"></script>
+</body>
+</html>
